@@ -1,0 +1,109 @@
+schema_version: 1
+campaign:
+  name: null
+  system: "Pathfinder 1e"
+  status: "sessione_zero_da_completare"
+  gm: "Muse"
+  solo_mode: "muse_gm_solo_pg"
+  companions: "nessun compagno PNG iniziale; il giocatore usa Colissius in solo"
+  agent_mode: "leggera"
+  rules_interpretation: "RAI"
+  opening:
+    premise: "La campagna parte dalla fuga di Colissius."
+    exact_moment: "durante l'attacco, nel momento in cui Haleen fa fuggire Colissius"
+    note: "Luogo, data e ora in gioco da fissare dal GM all'apertura, salvo diversa indicazione del giocatore. Non narrare la scena prima di completare la sessione zero."
+
+in_game:
+  date: null
+  time: null
+  location_id: null
+  scene: null
+  immediate_goal: null
+
+party:
+  - pg-001
+
+active_quests: []
+known_threads:
+  - id: thread-haleen
+    title: "Sorte di Haleen"
+    visibility: "player"
+    status: "aperta"
+    known_fact: "Haleen permise a Colissius di fuggire durante un attacco; Colissius non sa se sia morta, prigioniera o nascosta."
+  - id: thread-gilda
+    title: "Superstiti e massacro della gilda"
+    visibility: "player"
+    status: "aperta"
+    known_fact: "Cinque membri dell'organizzazione originale si ritrovarono dopo il massacro; Colissius cerca superstiti e prove."
+  - id: thread-feudatario
+    title: "Debito del feudatario"
+    visibility: "player"
+    status: "aperta"
+    known_fact: "Il feudatario fece avvelenare la gilda per non pagarla e incolpò dei ribelli."
+
+session_zero:
+  status: "da_completare"
+  decisions_pending:
+    - "luogo, data e ora in gioco all'apertura, da fissare dal GM (momento già fissato: durante l'attacco)"
+    - "eventuali limiti di contenuto specifici, modificabili in qualsiasi momento"
+    - "test di persistenza e checkpoint di chiusura sessione zero"
+  already_fixed:
+    - "modalità: Muse GM, il giocatore usa Colissius in solo, nessun compagno PNG iniziale"
+    - "apertura durante l'attacco, nel momento in cui Haleen fa fuggire Colissius"
+    - "manuali: Pathfinder 1e Paizo ufficiale; terze parti solo previo accordo"
+    - "avanzamento a pietre miliari narrative"
+    - "punti eroe attivi come rete limitata"
+    - "letalità reale ma trasparente; morte possibile; fallimenti plausibili possono diventare cattura, debito, cicatrice o perdita"
+    - "combattimento narrativo con distanze, copertura e vie di fuga esplicite; schema posizionale solo per scene complesse"
+    - "tono dark: morte, memoria, menzogna e patrono malvagio"
+    - "tiri aperti per Colissius; segreti solo per ciò che Colissius non sa"
+    - "checkpoint a fine scena importante e a fine sessione, prima nello stato locale"
+    - "Pathfinder 1e, interpretazione RAI"
+    - "protagonista Colissius, scheda pg-001 di 1° livello"
+    - "point-buy 25 e ricchezza iniziale tirata 4d6 x 10 = 90 mo"
+    - "niente VMC"
+    - "copertura pubblica da adepto itinerante"
+    - "Charon come patrono con cui trattare, non divinità da pregare"
+
+persistence:
+  canonical_local_path: "locale, fuori dal repository pubblico"
+  character_file: "characters/pg-001.yaml"
+  index_file: "index.md"
+  rules_file: "rules.md"
+  sync_log_file: "sync-log.md"
+  bootstrap_prompt_file: "escluso dal repository pubblico (prompt interno)"
+  agent_prompts_file: "escluso dal repository pubblico (prompt interno)"
+  space:
+    slug: "pf1e"
+    character_record_id: 1
+    status: "scheda e inventario presenti; da verificare a ogni checkpoint"
+  notion:
+    status: "inizializzata_e_verificata"
+    campaign_page_id: "registrato nello stato locale"
+    campaign_page_url: "pagina Notion privata collegata nello stato locale"
+    databases:
+      personaggi: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+      luoghi: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+      fazioni: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+      missioni: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+      oggetti: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+      sessioni: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+      regole_e_precedenti: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+    rows:
+      pg-001: "registrato nello stato locale"
+      npc-haleen: "registrato nello stato locale"
+      thread-haleen: "registrato nello stato locale"
+      thread-gilda: "registrato nello stato locale"
+      thread-feudatario: "registrato nello stato locale"
+      sess-000: "registrato nello stato locale"
+  github:
+    repository: "colissius/pf1e"
+    url: "https://github.com/colissius/pf1e"
+    visibility_last_verified: "pubblico"
+    default_branch: "main"
+    status: "inizializzazione_in_corso"
+    secrets_policy: "Nessun segreto GM o dato personale nel repository finché resta pubblico. Export pubblico sanificato; BOOTSTRAP_PROMPT.md e AGENT_PROMPTS.md esclusi perché prompt interni."
+
+last_session: null
+last_checkpoint: "2026-12-19T18:40:00+01:00"
+last_checkpoint_type: "inizializzazione_notion_e_preparazione_github"

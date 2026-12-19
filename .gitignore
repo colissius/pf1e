@@ -1,0 +1,7 @@
+# Segreti del GM e file locali: mai nel repository pubblico
+gm-secrets/
+BOOTSTRAP_PROMPT.md
+AGENT_PROMPTS.md
+__pycache__/
+*.pyc
+.DS_Store

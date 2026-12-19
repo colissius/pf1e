@@ -1,0 +1,240 @@
+schema_version: 1
+id: pg-001
+type: pg
+name: "Colissius"
+player: "giocatore"
+age: 19
+race: "Umano"
+alignment: "neutrale malvagio"
+status: "vivo"
+languages:
+  - "Comune"
+  - "Abissale"
+
+classes:
+  - name: "Chierico"
+    level: 1
+    archetypes:
+      - "Fiendish Vessel di Charon"
+      - "Hidden Priest"
+    favored_class_bonus_level_1: "1 grado abilità"
+    vmc: null
+
+patron:
+  name: "Charon"
+  relationship: "Patrono con cui Colissius tratta; non una divinità da pregare o venerare cultualmente."
+  domains:
+    - domain: "Evil"
+      subdomain: "Daemon"
+      hidden_priest_replacements:
+        level_1: "Touch of Evil sostituito da False Arcanist"
+        level_8: "Whispering Evil sostituito da Unseen Devotion"
+    - domain: "Knowledge"
+      subdomain: "Memory"
+      retained_powers:
+        - "Recall"
+        - "Remote Viewing dal 6° livello"
+
+abilities:
+  for: {score: 10, modifier: 0, point_buy_cost: 0}
+  des: {score: 12, modifier: 1, point_buy_cost: 2}
+  cos: {score: 14, modifier: 2, point_buy_cost: 5}
+  int: {score: 13, modifier: 1, point_buy_cost: 3}
+  sag: {score: 18, modifier: 4, point_buy_cost: 10, racial_bonus: "+2 umano incluso"}
+  car: {score: 14, modifier: 2, point_buy_cost: 5}
+point_buy_total: 25
+
+hp:
+  current: 11
+  max: 11
+  temp: 0
+  nonlethal: 0
+  formula: "8 dado vita + 2 Cos + 1 Finding Haleen"
+ac:
+  total: 14
+  touch: 11
+  flat_footed: 13
+  formula: "10 + 1 Des + 2 armatura di pelle + 1 scudo leggero di legno"
+saves:
+  fort: 4
+  ref: 1
+  will: 6
+  formulas:
+    fort: "+2 base +2 Cos"
+    ref: "+0 base +1 Des"
+    will: "+2 base +4 Sag"
+bab: 0
+cmb: 0
+cmd: 11
+initiative: 1
+speed:
+  base_ft: 30
+  current_ft: 20
+  reason: "carico medio sia in viaggio sia senza zaino"
+armor_check_penalty: -1
+
+attacks:
+  - name: "Mazza leggera"
+    attack_bonus: 0
+    damage: "1d6 contundenti"
+    critical: "x2"
+    notes: "Una mano; con lo scudo entrambe le mani sono occupate."
+  - name: "Bordone"
+    attack_bonus: 0
+    damage: "1d6 contundenti per estremità"
+    critical: "x2"
+    notes: "Arma doppia a due mani; arma preferita di Charon e plausibile bastone da viaggio."
+  - name: "Fionda"
+    attack_bonus: 1
+    damage: "1d4 contundenti"
+    critical: "x2"
+    range_ft: 50
+    ammunition: 10
+
+feats:
+  - name: "Planar Heritage (tiefling)"
+    slot: "talento bonus umano"
+    effect: "Conta come umano e tiefling per effetti legati alla razza; non concede tratti razziali tiefling."
+  - name: "Mask of Virtue"
+    slot: "talento generale di 1° livello"
+    category: "Damnation"
+    effect: "Con un talento Damnation, incantesimi e capacità che rivelano l'allineamento danno un risultato inconcludente."
+    patron_requirement: "Patrocinio di un esterno malvagio favorevole; Charon soddisfa il requisito narrativo."
+
+traits:
+  - name: "Finding Haleen"
+    category: "Campaign"
+    effect: "Ogni livello nella classe iniziale concede +1 PF e +1 grado abilità oltre al normale bonus di classe favorita."
+  - name: "Cunning Liar"
+    category: "Region"
+    effect: "Raggirare usa Saggezza invece di Carisma."
+  - name: "Fast-Talker"
+    category: "Social"
+    effect: "+1 a Raggirare; Raggirare è abilità di classe."
+drawback:
+  name: "Paranoid"
+  effect: "Chi tenta Aiutare un altro per assistere Colissius deve superare CD 15 invece di CD 10."
+
+skills:
+  ranks_total_level_1: 6
+  formula: "2 chierico +1 Int +1 umano Skilled +1 Finding Haleen +1 classe favorita"
+  trained:
+    - {name: "Raggirare", ranks: 1, bonus: 9, situational_bonus: "+10 per messaggi religiosi segreti"}
+    - {name: "Diplomazia", ranks: 1, bonus: 6}
+    - {name: "Intuizione", ranks: 1, bonus: 8}
+    - {name: "Percezione", ranks: 1, bonus: 5, class_skill: false}
+    - {name: "Sapienza Magica", ranks: 1, bonus: 5}
+    - {name: "Conoscenze (religioni)", ranks: 1, bonus: 5}
+  notable_untrained:
+    - {name: "Conoscenze (arcane)", ranks: 0, bonus: 1}
+
+class_features:
+  - name: "Channel Evil"
+    uses_per_day: 5
+    uses_remaining: 5
+    save_dc: 12
+    effect: "Esplosione di 9 m: cura creature malvagie e danneggia/rende inferme creature buone che falliscono Volontà; neutrali non influenzati. Al 1° livello 1d4."
+    focus: "Simbolo empio presentato oppure famiglio come focus quando disponibile."
+  - name: "False Arcanist"
+    effect: "Maschera incantesimi divini da chierico come magia arcana secondo le regole dell'archetipo; focus divino camuffabile."
+  - name: "Recall"
+    uses_per_day: 7
+    uses_remaining: 7
+    effect: "Tocco: una creatura ritenta una prova di Conoscenze fatta nell'ultimo minuto con bonus di intuizione +4."
+  - name: "Spontaneous casting"
+    effect: "Converte incantesimi preparati in infliggi ferite, non in cure."
+  - name: "Summon restriction"
+    effect: "Evoca mostri limitato a creature immode oppure outsider malvagi con allineamento del patrono, quindi NE."
+  - name: "Familiar"
+    effect: "Al 3° livello il cacodaemon della meditazione diventa famiglio; non ancora ottenuto al 1°."
+
+spellcasting:
+  caster_level: 1
+  concentration: 5
+  save_dc:
+    orisons: 14
+    level_1: 15
+  preparation:
+    duration: "1 ora di meditazione"
+    method: "Colissius riferisce azioni e intenzioni a un cacodaemon. La conversazione può variare narrativamente, la meditazione dura sempre 1 ora. Al 3° livello quel cacodaemon diventa famiglio; successivamente Colissius tratta con altri intermediari."
+  prepared:
+    orisons:
+      - {name: "Creare acqua", used: false}
+      - {name: "Riparare", used: false}
+      - {name: "Individuazione del magico", used: false}
+    level_1:
+      - {name: "Cura ferite leggere", slot: "normale", used: false}
+      - {name: "Cura ferite leggere", slot: "bonus Saggezza", used: false}
+      - {name: "Causa paura", slot: "dominio Daemon", used: false, save_dc: 15}
+  slots_used: {}
+
+public_cover:
+  identity: "Adepto itinerante indipendente formato da Haleen nella compagnia mercenaria."
+  claims: "Cura, raccoglie memorie e officia riti per chi non ha un tempio vicino; non rivendica grado o appartenenza a una chiesa."
+  precautions:
+    - "In pubblico preferire incantesimi plausibili per un adepto."
+    - "Usare con discrezione poteri di dominio e Channel Evil."
+    - "Dal 3° livello cacodaemon invisibile o in forma animale, mai nella vera forma davanti a testimoni."
+    - "False Arcanist è una seconda identità arcana d'emergenza, non la copertura quotidiana."
+
+divine_focus:
+  form: "Rosario di legno portato sopra gli abiti, con ciondolo a disco simile a una moneta."
+  public_faces: "Motivi innocui sulle due facce."
+  hidden_symbol: "Simbolo di Charon inciso molto piccolo sullo spessore/bordo tra gli attacchi del rosario."
+  use: "Da toccare/manipolare come focus divino; per Channel Evil va afferrato e presentato, senza che ciò renda automaticamente riconoscibile il simbolo."
+
+inventory:
+  - {item_id: "obj-armatura-pelle", name: "Armatura di pelle", qty: 1, value_gp: 10, weight_lb: 15, space_record_id: 4}
+  - {item_id: "obj-kit-chierico", name: "Kit da chierico", qty: 1, value_gp: 16, weight_lb: 32, space_record_id: 6, notes: "Include borsa delle componenti e simbolo sacro di legno a rosario."}
+  - {item_id: "obj-bordone", name: "Bordone", qty: 1, value_gp: 0, weight_lb: 4, space_record_id: 2}
+  - {item_id: "obj-fionda", name: "Fionda", qty: 1, value_gp: 0, weight_lb: 0, space_record_id: 5}
+  - {item_id: "obj-proiettili-fionda", name: "Proiettili per fionda", qty: 10, value_gp: 0.1, weight_lb: 5, space_record_id: 8}
+  - {item_id: "obj-mazza-leggera", name: "Mazza leggera", qty: 1, value_gp: 5, weight_lb: 4, space_record_id: 3}
+  - {item_id: "obj-scudo-leggero-legno", name: "Scudo leggero di legno", qty: 1, value_gp: 3, weight_lb: 5, space_record_id: 1}
+gold: 55.9
+starting_wealth:
+  roll: "4d6 = 3, 1, 3, 2 = 9; x10 mo"
+  total_gp: 90
+  spent_gp: 34.1
+  remaining_gp: 55.9
+  clothing: "Abito iniziale non conteggiato in costo o peso per decisione del giocatore."
+load:
+  strength: 10
+  light_max_lb: 33
+  medium_range_lb: "34-66"
+  heavy_range_lb: "67-100"
+  travel_lb: 65
+  without_backpack_lb: 35.5
+  category: "medio in entrambi i casi"
+  coin_weight_counted: false
+xp: 0
+advancement: "pietre miliari narrative"
+hero_points:
+  current: 1
+  max: 3
+  source: "Advanced Player's Guide p. 322: 1 punto iniziale, +1 a ogni livello, massimo 3"
+conditions: []
+location_id: null
+faction_id: null
+
+background_summary:
+  title: "Il prezzo del vino"
+  canonical_text_location: "Spazio pf1e, personaggio id 1, note"
+  facts:
+    - "Orfano di un membro di una gilda di mercenari; la gilda cresceva i figli dei compagni caduti."
+    - "Il feudatario assoldò la gilda, poi la fece avvelenare per non pagarla e incolpò dei ribelli."
+    - "Colissius bambino sopravvisse fingendosi morto tra i cadaveri."
+    - "Haleen, servitrice di Charon nella gilda, gli insegnò la via del Fiendish Vessel e a trattare con Charon come patrono."
+    - "Cinque superstiti dell'organizzazione originale si ritrovarono."
+    - "In un attacco successivo Haleen lo fece fuggire perché non era ancora pronto; la sua sorte è ignota a Colissius."
+    - "Temi: debito, nomi dei morti, memoria, menzogna come sopravvivenza, ricerca di Haleen e prove del massacro."
+
+known_facts:
+  - "Haleen gli disse di correre perché non era pronto."
+  - "Non sa se Haleen sia morta, prigioniera o nascosta."
+  - "Cerca Haleen, gli altri superstiti e le prove del massacro."
+
+notion_id: "registrato nello stato locale"
+notion_url: "pagina Notion privata collegata nello stato locale"
+space_record_id: 1
+notes: "Scheda di 1° livello confermata nel Laboratorio build il 2026-12-19. Spirito di vino non acquistato."
