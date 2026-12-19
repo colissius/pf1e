@@ -28,8 +28,9 @@ salvo diversa indicazione del giocatore.
 
 - 2026-12-19: autorizzata e completata l'inizializzazione Notion (pagina madre
   e 7 database, righe iniziali verificate rileggendo la destinazione).
-- 2026-12-19: GitHub `colissius/pf1e` riverificato pubblico e vuoto; export
-  sanificato in preparazione per il primo push su `main`.
+- 2026-12-19: GitHub `colissius/pf1e` riverificato pubblico e vuoto, poi
+  inizializzato su `main` con export sanificato; commit snapshot
+  `8568d012a156f088859acba549169b5f7045d02c`, file riletti da GitHub.
 
 ## Esito
 

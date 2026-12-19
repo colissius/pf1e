@@ -101,9 +101,11 @@ persistence:
     url: "https://github.com/colissius/pf1e"
     visibility_last_verified: "pubblico"
     default_branch: "main"
-    status: "inizializzazione_in_corso"
+    status: "inizializzato_e_verificato"
+    last_verified_commit: "8568d012a156f088859acba549169b5f7045d02c"
+    export_dir: "locale, fuori dal repository pubblico"
     secrets_policy: "Nessun segreto GM o dato personale nel repository finché resta pubblico. Export pubblico sanificato; BOOTSTRAP_PROMPT.md e AGENT_PROMPTS.md esclusi perché prompt interni."
 
 last_session: null
 last_checkpoint: "2026-12-19T18:40:00+01:00"
-last_checkpoint_type: "inizializzazione_notion_e_preparazione_github"
+last_checkpoint_type: "inizializzazione_notion_github_sessione_zero"
