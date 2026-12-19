@@ -2,8 +2,9 @@ schema_version: 1
 id: pg-001
 type: pg
 name: "Colissius"
-player: "giocatore"
+player: "il giocatore"
 age: 19
+appearance: "1,70 m circa, carnagione chiara, capelli scuri"
 race: "Umano"
 alignment: "neutrale malvagio"
 status: "vivo"
@@ -131,7 +132,7 @@ skills:
 class_features:
   - name: "Channel Evil"
     uses_per_day: 5
-    uses_remaining: 5
+    uses_remaining: 1
     save_dc: 12
     effect: "Esplosione di 9 m: cura creature malvagie e danneggia/rende inferme creature buone che falliscono Volontà; neutrali non influenzati. Al 1° livello 1d4."
     focus: "Simbolo empio presentato oppure famiglio come focus quando disponibile."
@@ -163,7 +164,7 @@ spellcasting:
       - {name: "Riparare", used: false}
       - {name: "Individuazione del magico", used: false}
     level_1:
-      - {name: "Cura ferite leggere", slot: "normale", used: false}
+      - {name: "Rimuovi malessere", slot: "normale", used: true}
       - {name: "Cura ferite leggere", slot: "bonus Saggezza", used: false}
       - {name: "Causa paura", slot: "dominio Daemon", used: false, save_dc: 15}
   slots_used: {}
@@ -186,18 +187,19 @@ divine_focus:
 inventory:
   - {item_id: "obj-armatura-pelle", name: "Armatura di pelle", qty: 1, value_gp: 10, weight_lb: 15, space_record_id: 4}
   - {item_id: "obj-kit-chierico", name: "Kit da chierico", qty: 1, value_gp: 16, weight_lb: 32, space_record_id: 6, notes: "Include borsa delle componenti e simbolo sacro di legno a rosario."}
-  - {item_id: "obj-bordone", name: "Bordone", qty: 1, value_gp: 0, weight_lb: 4, space_record_id: 2}
-  - {item_id: "obj-fionda", name: "Fionda", qty: 1, value_gp: 0, weight_lb: 0, space_record_id: 5}
-  - {item_id: "obj-proiettili-fionda", name: "Proiettili per fionda", qty: 10, value_gp: 0.1, weight_lb: 5, space_record_id: 8}
   - {item_id: "obj-mazza-leggera", name: "Mazza leggera", qty: 1, value_gp: 5, weight_lb: 4, space_record_id: 3}
   - {item_id: "obj-scudo-leggero-legno", name: "Scudo leggero di legno", qty: 1, value_gp: 3, weight_lb: 5, space_record_id: 1}
-gold: 55.9
+  - {item_id: "obj-divise-assalitori", name: "Divise degli assalitori pulite", qty: 2, notes: "Una quasi pulita, una macchiata."}
+  - {item_id: "obj-coltelli", name: "Coltelli da cintura", qty: 2}
+  - {item_id: "obj-oggetti-rocco-ivo", name: "Dadi, lettera a Lidia, moneta bucata, simbolo di Sarenrae, fazzoletto ricamato, corda", qty: 1}
+  - {item_id: "obj-viveri", name: "Razioni, borracce, farina e pane del mugnaio", qty: 1}
+gold: 13.42
 starting_wealth:
   roll: "4d6 = 3, 1, 3, 2 = 9; x10 mo"
   total_gp: 90
   spent_gp: 34.1
   remaining_gp: 55.9
-  clothing: "Abito iniziale non conteggiato in costo o peso per decisione del giocatore."
+  clothing: "Abito iniziale non conteggiato in costo o peso per decisione di il giocatore."
 load:
   strength: 10
   light_max_lb: 33
@@ -214,7 +216,7 @@ hero_points:
   max: 3
   source: "Advanced Player's Guide p. 322: 1 punto iniziale, +1 a ogni livello, massimo 3"
 conditions: []
-location_id: null
+location_id: "loc-strada-da-montevecchio"
 faction_id: null
 
 background_summary:
@@ -233,8 +235,15 @@ known_facts:
   - "Haleen gli disse di correre perché non era pronto."
   - "Non sa se Haleen sia morta, prigioniera o nascosta."
   - "Cerca Haleen, gli altri superstiti e le prove del massacro."
+  - "Marek, capo degli assalitori, lo ha lasciato andare a Montevecchio come Tusk con 30 mo e senza zaino, senza credergli del tutto; gli ha detto che il datore di lavoro verrà a cercarlo."
+  - "Ivo, soldato ferito durante la paranoia seminata da Colissius e curato due volte da lui, è morto all'ovile dopo quattro Channel Evil e un colpo di grazia."
+  - "A Montevecchio l'oste Brenno lo riconosce come Tusk, adepto di passaggio; Talana serve ai tavoli la sera."
+  - "Valen, figlia del mugnaio, era febbricitante; rimuovi malessere le ha permesso di mangiare, senza guarire la malattia. Colissius ha dato al mugnaio le 30 mo di Marek."
+  - "Rocco, fuggiasco con lo zaino, ha rivelato Anselmo Vieri e poi è stato ucciso legato con la mazza; zaino, scudo e mazza recuperati, bordone e fionda persi."
+  - "Denaro depredato: 11 mo, 23 ma, 12 mr. Divise di Rocco e Ivo tenute e pulite; corpi nudi lasciati quasi abbracciati sotto un muro pericolante."
+  - "Fine sessione 001: PF 11/11, punto eroe 1/3, Channel Evil 1/5 rimasto, rimuovi malessere usato, cura ferite leggere e causa paura preparate."
 
 notion_id: "registrato nello stato locale"
 notion_url: "pagina Notion privata collegata nello stato locale"
 space_record_id: 1
-notes: "Scheda di 1° livello confermata nel Laboratorio build il 2026-12-19. Spirito di vino non acquistato."
+notes: "Fine sessione 001: Colissius lascia Montevecchio a piedi conducendo il cavallo. Zaino recuperato con scudo e mazza; bordone e fionda persi; divise depredate; denaro 13,42 mo equivalenti."

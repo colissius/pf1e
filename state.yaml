@@ -2,7 +2,7 @@ schema_version: 1
 campaign:
   name: null
   system: "Pathfinder 1e"
-  status: "sessione_zero_da_completare"
+  status: "in_gioco"
   gm: "Muse"
   solo_mode: "muse_gm_solo_pg"
   companions: "nessun compagno PNG iniziale; il giocatore usa Colissius in solo"
@@ -11,19 +11,24 @@ campaign:
   opening:
     premise: "La campagna parte dalla fuga di Colissius."
     exact_moment: "durante l'attacco, nel momento in cui Haleen fa fuggire Colissius"
-    note: "Luogo, data e ora in gioco da fissare dal GM all'apertura, salvo diversa indicazione del giocatore. Non narrare la scena prima di completare la sessione zero."
+    note: "Apertura al Mulino delle Tre Chiuse, notte del 12 Lamashan, circa 23:40."
 
 in_game:
-  date: null
-  time: null
-  location_id: null
-  scene: null
-  immediate_goal: null
+  date: "13 Lamashan"
+  time: "notte"
+  location_id: "loc-strada-da-montevecchio"
+  scene: "Colissius lascia Montevecchio a piedi nella notte del 13 Lamashan, conducendo il cavallo di Rocco verso un nuovo paese. Rocco e Ivo sono morti all'ovile abbandonato; Anselmo Vieri è stato rivelato come amministratore che ordinò la cattura; Haleen resta dispersa e il mulino è bruciato."
+  immediate_goal: "Raggiungere un nuovo paese e decidere come cercare Haleen e i superstiti senza farsi trovare da Anselmo Vieri."
 
 party:
   - pg-001
 
-active_quests: []
+active_quests:
+  - id: quest-fuga-mulino
+    title: "Fuggire dal Mulino delle Tre Chiuse"
+    visibility: "player"
+    status: "completata"
+    known_fact: "Colissius è fuggito, è stato catturato, ha seminato paranoia tra gli assalitori ed è stato lasciato andare a Montevecchio da Marek. Haleen resta dispersa e il mulino è bruciato."
 known_threads:
   - id: thread-haleen
     title: "Sorte di Haleen"
@@ -40,13 +45,21 @@ known_threads:
     visibility: "player"
     status: "aperta"
     known_fact: "Il feudatario fece avvelenare la gilda per non pagarla e incolpò dei ribelli."
+  - id: thread-amministratore
+    title: "Anselmo Vieri, amministratore"
+    visibility: "player"
+    status: "aperta"
+    known_fact: "Rocco ha rivelato che Marek riferisce ad Anselmo Vieri, amministratore del feudatario che tiene conti, nomi e liste e ordinò di prendere vivi Colissius e Haleen. Marek ha lasciato andare Colissius a Montevecchio; Vieri potrebbe mandare qualcun altro."
+  - id: thread-figlia-mugnaio
+    title: "Figlia del mugnaio malata"
+    visibility: "player"
+    status: "aperta"
+    known_fact: "Valen, figlia del mugnaio di Montevecchio, era febbricitante da tre giorni. Colissius ha usato rimuovi malessere per farla mangiare e parlare lucidamente e ha dato al mugnaio le 30 mo restituite da Marek; la malattia non è guarita."
 
 session_zero:
-  status: "da_completare"
-  decisions_pending:
-    - "luogo, data e ora in gioco all'apertura, da fissare dal GM (momento già fissato: durante l'attacco)"
-    - "eventuali limiti di contenuto specifici, modificabili in qualsiasi momento"
-    - "test di persistenza e checkpoint di chiusura sessione zero"
+  status: "completata"
+  completed_at: "2026-12-19"
+  decisions_pending: []
   already_fixed:
     - "modalità: Muse GM, il giocatore usa Colissius in solo, nessun compagno PNG iniziale"
     - "apertura durante l'attacco, nel momento in cui Haleen fa fuggire Colissius"
@@ -58,6 +71,8 @@ session_zero:
     - "tono dark: morte, memoria, menzogna e patrono malvagio"
     - "tiri aperti per Colissius; segreti solo per ciò che Colissius non sa"
     - "checkpoint a fine scena importante e a fine sessione, prima nello stato locale"
+    - "nessun limite di contenuto specifico dichiarato; limiti modificabili in qualsiasi momento"
+    - "luogo e tempo di apertura: Mulino delle Tre Chiuse, 12 Lamashan, circa 23:40"
     - "Pathfinder 1e, interpretazione RAI"
     - "protagonista Colissius, scheda pg-001 di 1° livello"
     - "point-buy 25 e ricchezza iniziale tirata 4d6 x 10 = 90 mo"
@@ -66,29 +81,30 @@ session_zero:
     - "Charon come patrono con cui trattare, non divinità da pregare"
 
 persistence:
-  canonical_local_path: "locale, fuori dal repository pubblico"
+  canonical_local_path: "stato locale"
   character_file: "characters/pg-001.yaml"
   index_file: "index.md"
   rules_file: "rules.md"
   sync_log_file: "sync-log.md"
-  bootstrap_prompt_file: "escluso dal repository pubblico (prompt interno)"
-  agent_prompts_file: "escluso dal repository pubblico (prompt interno)"
+  bootstrap_prompt_file: "BOOTSTRAP_PROMPT.md"
+  agent_prompts_file: "AGENT_PROMPTS.md"
   space:
     slug: "pf1e"
     character_record_id: 1
     status: "scheda e inventario presenti; da verificare a ogni checkpoint"
   notion:
     status: "inizializzata_e_verificata"
+    blueprint: "registrato nello stato locale"
     campaign_page_id: "registrato nello stato locale"
     campaign_page_url: "pagina Notion privata collegata nello stato locale"
     databases:
-      personaggi: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
-      luoghi: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
-      fazioni: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
-      missioni: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
-      oggetti: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
-      sessioni: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
-      regole_e_precedenti: {database_url: "database Notion privato collegato nello stato locale", data_source_id: "registrato nello stato locale"}
+      personaggi: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
+      luoghi: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
+      fazioni: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
+      missioni: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
+      oggetti: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
+      sessioni: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
+      regole_e_precedenti: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
     rows:
       pg-001: "registrato nello stato locale"
       npc-haleen: "registrato nello stato locale"
@@ -102,10 +118,10 @@ persistence:
     visibility_last_verified: "pubblico"
     default_branch: "main"
     status: "inizializzato_e_verificato"
-    last_verified_commit: "8568d012a156f088859acba549169b5f7045d02c"
-    export_dir: "locale, fuori dal repository pubblico"
+    last_verified_commit: "3a5de7680426c1239b9b003790870cb12803347b"
+    export_dir: "~/workspace/pf1e-public-export"
     secrets_policy: "Nessun segreto GM o dato personale nel repository finché resta pubblico. Export pubblico sanificato; BOOTSTRAP_PROMPT.md e AGENT_PROMPTS.md esclusi perché prompt interni."
 
-last_session: null
-last_checkpoint: "2026-12-19T18:40:00+01:00"
-last_checkpoint_type: "inizializzazione_notion_github_sessione_zero"
+last_session: "session-001"
+last_checkpoint: "2026-12-19T21:56:00+01:00"
+last_checkpoint_type: "fine_sessione_001"
