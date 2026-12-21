@@ -1,127 +1,125 @@
 schema_version: 1
 campaign:
   name: null
-  system: "Pathfinder 1e"
-  status: "in_gioco"
-  gm: "Muse"
-  solo_mode: "muse_gm_solo_pg"
-  companions: "nessun compagno PNG iniziale; il giocatore usa Colissius in solo"
-  agent_mode: "leggera"
-  rules_interpretation: "RAI"
+  system: Pathfinder 1e
+  status: pausa_fine_sessione_002
+  gm: Muse
+  solo_mode: muse_gm_solo_pg
+  companions: Colissius in solo; dal 3° livello cacodaemon famiglio Prankster (comp-cacodaemon)
+  agent_mode: leggera
+  rules_interpretation: RAI
   opening:
-    premise: "La campagna parte dalla fuga di Colissius."
-    exact_moment: "durante l'attacco, nel momento in cui Haleen fa fuggire Colissius"
-    note: "Apertura al Mulino delle Tre Chiuse, notte del 12 Lamashan, circa 23:40."
-
+    premise: La campagna parte dalla fuga di Colissius.
+    exact_moment: durante l'attacco, nel momento in cui Haleen fa fuggire Colissius
+    note: Apertura al Mulino delle Tre Chiuse, notte del 12 Lamashan, circa 23:40.
 in_game:
-  date: "13 Lamashan"
-  time: "notte"
-  location_id: "loc-strada-da-montevecchio"
-  scene: "Colissius lascia Montevecchio a piedi nella notte del 13 Lamashan, conducendo il cavallo di Rocco verso un nuovo paese. Rocco e Ivo sono morti all'ovile abbandonato; Anselmo Vieri è stato rivelato come amministratore che ordinò la cattura; Haleen resta dispersa e il mulino è bruciato."
-  immediate_goal: "Raggiungere un nuovo paese e decidere come cercare Haleen e i superstiti senza farsi trovare da Anselmo Vieri."
-
+  date: dopo settimane a Pietrafonda (giorno esatto in gioco non registrato)
+  time: fine Sessione 2, pozzo riaperto e passaggio al 3° livello (ora esatta non narrata)
+  location_id: loc-pietrafonda
+  scene: 'Pietrafonda, pozzo rifatto, svuotato, raschiato e riaperto con acqua pulita; animali la bevono. Colissius è salito al 3° livello (PF 29/29, punti eroe 3/3, Channel Evil 5/5 da 2d4 CD 13, Recall 7/7, denaro personale 230 mo, 2 ma, 8 mr). Ugo ha formato Bruno e il figlio diciassettenne di Gino come apprendisti muratori. Produzione settimanale di reagenti per Corrado avviata: mese di prova prepagato 4 mo 8 ma registrato da Vittore, tre lotti contabilizzati e uno prepagato residuo. Bonifica documentata 112/300 mo con 188 mo restanti in gendarmeria; chiusura formale dei conti, restituzione del resto e debito finale del paese non ancora narrati. Segnalazione barili presentata a Castelbruno con ricevuta; registro cisterna firmato Rinaldo e Bindo senza nota sui barili; nessuna decisione sul risarcimento narrata. Preparazione completa approvata per Sessione 3/prossima meditazione, slot inutilizzati. Nessuna nuova azione narrativa dopo il passaggio di livello.'
+  immediate_goal: A Pietrafonda consolidare potere indiretto, alibi e contatti; chiudere conti bonifica e seguire risarcimento barili, reagenti per Corrado e apprendisti muratori, continuando a cercare Haleen senza esporsi a Marek/Vieri.
 party:
-  - pg-001
-
+- pg-001
+- comp-cacodaemon
 active_quests:
-  - id: quest-fuga-mulino
-    title: "Fuggire dal Mulino delle Tre Chiuse"
-    visibility: "player"
-    status: "completata"
-    known_fact: "Colissius è fuggito, è stato catturato, ha seminato paranoia tra gli assalitori ed è stato lasciato andare a Montevecchio da Marek. Haleen resta dispersa e il mulino è bruciato."
+- id: quest-fuga-mulino
+  title: Fuggire dal Mulino delle Tre Chiuse
+  visibility: player
+  status: completata
+  known_fact: Colissius è fuggito, è stato catturato, ha seminato paranoia tra gli assalitori ed è stato lasciato andare a Montevecchio da Marek. Haleen resta dispersa e il mulino è bruciato.
 known_threads:
-  - id: thread-haleen
-    title: "Sorte di Haleen"
-    visibility: "player"
-    status: "aperta"
-    known_fact: "Haleen permise a Colissius di fuggire durante un attacco; Colissius non sa se sia morta, prigioniera o nascosta."
-  - id: thread-gilda
-    title: "Superstiti e massacro della gilda"
-    visibility: "player"
-    status: "aperta"
-    known_fact: "Cinque membri dell'organizzazione originale si ritrovarono dopo il massacro; Colissius cerca superstiti e prove."
-  - id: thread-feudatario
-    title: "Debito del feudatario"
-    visibility: "player"
-    status: "aperta"
-    known_fact: "Il feudatario fece avvelenare la gilda per non pagarla e incolpò dei ribelli."
-  - id: thread-amministratore
-    title: "Anselmo Vieri, amministratore"
-    visibility: "player"
-    status: "aperta"
-    known_fact: "Rocco ha rivelato che Marek riferisce ad Anselmo Vieri, amministratore del feudatario che tiene conti, nomi e liste e ordinò di prendere vivi Colissius e Haleen. Marek ha lasciato andare Colissius a Montevecchio; Vieri potrebbe mandare qualcun altro."
-  - id: thread-figlia-mugnaio
-    title: "Figlia del mugnaio malata"
-    visibility: "player"
-    status: "aperta"
-    known_fact: "Valen, figlia del mugnaio di Montevecchio, era febbricitante da tre giorni. Colissius ha usato rimuovi malessere per farla mangiare e parlare lucidamente e ha dato al mugnaio le 30 mo restituite da Marek; la malattia non è guarita."
-
+- id: thread-haleen
+  title: Sorte di Haleen
+  visibility: player
+  status: aperta
+  known_fact: Haleen permise a Colissius di fuggire durante un attacco; Colissius non sa se sia morta, prigioniera o nascosta.
+- id: thread-gilda
+  title: Superstiti e massacro della gilda
+  visibility: player
+  status: aperta
+  known_fact: Cinque membri dell'organizzazione originale si ritrovarono dopo il massacro; Colissius cerca superstiti e prove.
+- id: thread-feudatario
+  title: Debito del feudatario
+  visibility: player
+  status: aperta
+  known_fact: Il feudatario fece avvelenare la gilda per non pagarla e incolpò dei ribelli.
+- id: thread-amministratore
+  title: Anselmo Vieri, amministratore
+  visibility: player
+  status: aperta
+  known_fact: Rocco ha rivelato che Marek riferisce ad Anselmo Vieri, amministratore del feudatario che tiene conti, nomi e liste e ordinò di prendere vivi Colissius e Haleen. Marek ha lasciato andare Colissius a Montevecchio; Vieri potrebbe mandare qualcun altro.
+- id: thread-pozzo-pietrafonda
+  title: Pozzo di Pietrafonda riaperto, debito e risarcimento barili
+  visibility: player
+  status: aperta
+  known_fact: 'Pozzo chiuso per sedimento nero con pece concentrata, sali metallici e limatura; Tommaso quasi guarito; paese dipendente dall''acqua di Pep. Relazione fattuale consegnata ai contatori senza promessa di aiuto. Prestito firmato da Pep e quasi tutti i capifamiglia: budget 300 mo custodito in gendarmeria, spese con ricevuta, resto restituito, debito solo per somma spesa, rata annuale fino a 33 mo inclusi 3 mo di interesse, durata proporzionale alla spesa fino a 10 anni; quote proporzionate e possibile assegnazione al lavoro per insolvenza/rifiuto. Pep riconosciuto adepto di Sarenrae del paese finché il debito resta aperto, con riti, cappella/edicola, difesa e scorta. Credito trasmissibile a erede/successore/cessionario firmato. Contatori partiti con relazione e ricerca di novizio capace di creare acqua, senza promesse; possibile risposta anticipata o prossimo giro in circa tre-quattro settimane. Lavori al pozzo iniziati con sedimento nero tirato su, origine contaminazione non
+    rivelata. Proposte non decise: riserva d''acqua trasportata con asina/carretto e botti in prestito, pozzi lunari da verificare tramite Corrado/mercante/pastori o contatori al prossimo giro, senza usare le 300 mo della bonifica. Dopo matrimonio e tre settimane: spesa 58 mo, poi scavo esterno +18 mo (totale 76, restano 224); trovata fossa vecchia con due barili marci di pece e sali/limatura a ridosso del rivestimento, spunta chiara su cerchio di ferro, origine del liquido contaminante. Vecchia ricorda cantiere cisterna 26-27 anni fa, capomastro Rinaldo e giovane ufficio ser Bindo, due barili consegnati non usati messi da parte. Vittore vede estremi per risarcimento negligenza contro ufficio, con rischi e possibile estinzione del debito del paese verso Pep se ufficio paga. Testimonianze raccolte (vecchia con figlia testimone, Tommaso, uomini dello scavo), copie separate; mandato dei capifamiglia a Vittore per chiedere informazioni e presentare richiesta senza accettare accordi o impegnare
+    il paese, due astenuti, testimoni Tommaso e Gino; piano di viaggio a Castelbruno con i contatori quando arriveranno, copie non originali, rientro entro la mattina successiva per l''acqua creata, domande discrete di Pep tramite Corrado/conoscenti. Barili rimossi davanti a testimoni, sigillati in casse e portati in gendarmeria; spesa bonifica salita a 88 mo, restano 212 mo; fascia di terra contaminata lungo la trincea dello scarico segnata con picchetti da rimuovere prima del nuovo rivestimento, poi nuovo svuotamento/raschatura e controllo acqua. Contatori poi arrivati: nessuna memoria di segnalazioni simili di barili sepolti, solo furti/mancanze; ipotesi nascondiglio per ritiro mai avvenuto registrata come possibilita non accusa; responsabilita capomastro/eredi o ufficio in parte se uomo ufficio sapeva e chiuse il conto, con registri/testimoni/spese necessari; partenza per Castelbruno alla ripartenza dei contatori con secchi/cisterna all alba, copie a Vittore, testimoni Tommaso e Gino.
+    Nessuna richiesta ancora presentata. Viaggio a Castelbruno avvenuto con Vittore/Tommaso/Gino e contatori, passaggio briganti senza fermate; Vittore e testimoni separati dai contatori, esito ufficio/archivio non narrato; Pep da Corrado, lista reagenti vegetali ricevuta, nulla avviato. Segnalazione presentata a Castelbruno con ricevuta; registro cisterna: materiali tutti segnati usati, chiusura firmata Rinaldo e Bindo, nessuna rimanenza/nota sui barili; decisione sul risarcimento non narrata. Assunto a spese di Pep il vecchio muratore Ugo per 15 giorni di lavoro a insegnare, 5 ma/giorno più vitto/letto/viaggio. TRATTO FINALE SESSIONE 2: Ugo ha diretto i lavori e formato Bruno e il figlio diciassettenne di Gino come apprendisti muratori; rivestimento rifatto, pozzo svuotato, raschiato e riaperto con acqua pulita senza pellicola nera né odore di ferro e cenere, animali la bevono. Spese bonifica documentate restano 112/300 mo, 188 mo restanti in gendarmeria; Ugo e reagenti pagati personalmente
+    da Pep fuori dal prestito. Chiusura formale dei conti, restituzione del resto e debito finale definitivo del paese non ancora narrati. Segnalazione barili presentata con ricevuta; nessuna decisione ufficio narrata; credito Pep verso Pietrafonda separato da eventuale risarcimento.'
+- id: thread-figlia-mugnaio
+  title: Figlia del mugnaio malata
+  visibility: player
+  status: aperta
+  known_fact: Valen, figlia del mugnaio di Montevecchio, era febbricitante da tre giorni. Colissius ha usato rimuovi malessere per farla mangiare e parlare lucidamente e ha dato al mugnaio le 30 mo restituite da Marek; la malattia non è guarita.
+- id: thread-reagenti-corrado
+  title: Reagenti di Pietrafonda per Corrado
+  visibility: player
+  status: aperta
+  known_fact: Produzione settimanale di reagenti per Corrado avviata a spese di Pep, distinta dalle tisane non avviate. Prima prova pagata 8 ma con ricevuta firmata da Vittore senza debito per il paese; lotto venduto a Corrado per 2 mo. Mese di prova prepagato 4 mo 8 ma per quattro lotti settimanali, registrato da Vittore con copia firmata; tre lotti contabilizzati/venduti, uno prepagato resta. Continuità dopo il mese di prova da decidere in gioco.
+- id: thread-apprendisti-muratori
+  title: Ugo e apprendisti muratori di Pietrafonda
+  visibility: player
+  status: aperta
+  known_fact: Ugo, vecchio muratore esperto, assunto a spese di Pep per 15 giornate di lavoro a insegnare a 5 ma/giorno più vitto/letto/viaggio. Ha formato Bruno e il figlio diciassettenne di Gino come apprendisti muratori. Lavoro narrato oltre le 15 giornate iniziali senza estensione formale registrata; discrepanza segnalata al checkpoint senza riscrivere gli eventi.
+- id: thread-strategia-basi-pietrafonda
+  title: 'Strategia dichiarata: basi sicure e Pietrafonda cittadella'
+  visibility: player
+  status: aperta
+  known_fact: 'Strategia dichiarata da il giocatore il 2026-12-21: fino al 5° livello Colissius non potrà ancora usare le pietre dell’anima per sostenere la creazione di non morti tramite Soul-Powered Magic; nel frattempo sta accumulando punti sicuri/basi e cercando di trasformare Pietrafonda in una cittadella fortificata. È un piano del giocatore, distinto dai fatti già compiuti: non è un obbligo narrativo né una promessa del GM.'
 session_zero:
-  status: "completata"
-  completed_at: "2026-12-19"
+  status: completata
+  completed_at: '2026-12-19'
   decisions_pending: []
   already_fixed:
-    - "modalità: Muse GM, il giocatore usa Colissius in solo, nessun compagno PNG iniziale"
-    - "apertura durante l'attacco, nel momento in cui Haleen fa fuggire Colissius"
-    - "manuali: Pathfinder 1e Paizo ufficiale; terze parti solo previo accordo"
-    - "avanzamento a pietre miliari narrative"
-    - "punti eroe attivi come rete limitata"
-    - "letalità reale ma trasparente; morte possibile; fallimenti plausibili possono diventare cattura, debito, cicatrice o perdita"
-    - "combattimento narrativo con distanze, copertura e vie di fuga esplicite; schema posizionale solo per scene complesse"
-    - "tono dark: morte, memoria, menzogna e patrono malvagio"
-    - "tiri aperti per Colissius; segreti solo per ciò che Colissius non sa"
-    - "checkpoint a fine scena importante e a fine sessione, prima nello stato locale"
-    - "nessun limite di contenuto specifico dichiarato; limiti modificabili in qualsiasi momento"
-    - "luogo e tempo di apertura: Mulino delle Tre Chiuse, 12 Lamashan, circa 23:40"
-    - "Pathfinder 1e, interpretazione RAI"
-    - "protagonista Colissius, scheda pg-001 di 1° livello"
-    - "point-buy 25 e ricchezza iniziale tirata 4d6 x 10 = 90 mo"
-    - "niente VMC"
-    - "copertura pubblica da adepto itinerante"
-    - "Charon come patrono con cui trattare, non divinità da pregare"
-
+  - 'modalità: Muse GM, il giocatore usa Colissius in solo, nessun compagno PNG iniziale'
+  - apertura durante l'attacco, nel momento in cui Haleen fa fuggire Colissius
+  - 'manuali: Pathfinder 1e Paizo ufficiale; terze parti solo previo accordo'
+  - avanzamento a pietre miliari narrative
+  - punti eroe attivi come rete limitata
+  - letalità reale ma trasparente; morte possibile; fallimenti plausibili possono diventare cattura, debito, cicatrice o perdita
+  - combattimento narrativo con distanze, copertura e vie di fuga esplicite; schema posizionale solo per scene complesse
+  - 'tono dark: morte, memoria, menzogna e patrono malvagio'
+  - tiri aperti per Colissius; segreti solo per ciò che Colissius non sa
+  - checkpoint a fine scena importante e a fine sessione, prima nello stato locale
+  - nessun limite di contenuto specifico dichiarato; limiti modificabili in qualsiasi momento
+  - 'luogo e tempo di apertura: Mulino delle Tre Chiuse, 12 Lamashan, circa 23:40'
+  - Pathfinder 1e, interpretazione RAI
+  - protagonista Colissius, scheda pg-001 di 1° livello
+  - point-buy 25 e ricchezza iniziale tirata 4d6 x 10 = 90 mo
+  - niente VMC
+  - copertura pubblica da adepto itinerante
+  - Charon come patrono con cui trattare, non divinità da pregare
 persistence:
-  canonical_local_path: "stato locale"
-  character_file: "characters/pg-001.yaml"
-  index_file: "index.md"
-  rules_file: "rules.md"
-  sync_log_file: "sync-log.md"
-  bootstrap_prompt_file: "BOOTSTRAP_PROMPT.md"
-  agent_prompts_file: "AGENT_PROMPTS.md"
+  character_file: characters/pg-001.yaml
+  index_file: index.md
+  rules_file: rules.md
+  sync_log_file: sync-log.md
   space:
-    slug: "pf1e"
-    character_record_id: 1
-    status: "scheda e inventario presenti; da verificare a ogni checkpoint"
-  notion:
-    status: "inizializzata_e_verificata"
-    blueprint: "registrato nello stato locale"
-    campaign_page_id: "registrato nello stato locale"
-    campaign_page_url: "pagina Notion privata collegata nello stato locale"
-    databases:
-      personaggi: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
-      luoghi: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
-      fazioni: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
-      missioni: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
-      oggetti: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
-      sessioni: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
-      regole_e_precedenti: {database_url: "pagina Notion privata collegata nello stato locale", data_source_id: "registrato nello stato locale"}
-    rows:
-      pg-001: "registrato nello stato locale"
-      npc-haleen: "registrato nello stato locale"
-      thread-haleen: "registrato nello stato locale"
-      thread-gilda: "registrato nello stato locale"
-      thread-feudatario: "registrato nello stato locale"
-      sess-000: "registrato nello stato locale"
+    status: sincronizzato_e_verificato_checkpoint_fine_sessione_002
+  vista privata:
+    status: vista privata sincronizzata e verificata al checkpoint
   github:
-    repository: "colissius/pf1e"
-    url: "https://github.com/colissius/pf1e"
-    visibility_last_verified: "pubblico"
-    default_branch: "main"
-    status: "inizializzato_e_verificato"
-    last_verified_commit: "3a5de7680426c1239b9b003790870cb12803347b"
-    export_dir: "~/workspace/pf1e-public-export"
-    secrets_policy: "Nessun segreto GM o dato personale nel repository finché resta pubblico. Export pubblico sanificato; BOOTSTRAP_PROMPT.md e AGENT_PROMPTS.md esclusi perché prompt interni."
-
-last_session: "session-001"
-last_checkpoint: "2026-12-19T21:56:00+01:00"
-last_checkpoint_type: "fine_sessione_001"
+    repository: colissius/pf1e
+    visibility_last_verified: pubblico
+    default_branch: main
+    status: export pubblico sanificato checkpoint fine Sessione 2
+    secrets_policy: Nessun segreto GM, dato personale, prompt interno, percorso locale o link privato nel repository pubblico.
+last_session: session-002
+last_checkpoint: '2026-12-21T21:55:39+01:00'
+last_checkpoint_type: fine_sessione_002_3_livello
+player_strategy:
+  declared_at: '2026-12-21'
+  status: piano_dichiarato_non_fatto_compiuto
+  text: 'Strategia dichiarata da il giocatore il 2026-12-21: fino al 5° livello Colissius non potrà ancora usare le pietre dell’anima per sostenere la creazione di non morti tramite Soul-Powered Magic; nel frattempo sta accumulando punti sicuri/basi e cercando di trasformare Pietrafonda in una cittadella fortificata. È un piano del giocatore, distinto dai fatti già compiuti: non è un obbligo narrativo né una promessa del GM.'
+  constraints: Non trasformare in obbligo narrativo o promessa del GM; Soul-Powered Magic resta non disponibile fino al 5° livello secondo prerequisiti/progressione registrata.

@@ -1,249 +1,435 @@
 schema_version: 1
 id: pg-001
 type: pg
-name: "Colissius"
-player: "il giocatore"
+name: Colissius
+player: giocatore
 age: 19
-appearance: "1,70 m circa, carnagione chiara, capelli scuri"
-race: "Umano"
-alignment: "neutrale malvagio"
-status: "vivo"
+appearance: 1,70 m circa, carnagione chiara, capelli scuri
+race: Umano
+alignment: neutrale malvagio
+status: vivo
 languages:
-  - "Comune"
-  - "Abissale"
-
+- Comune
+- Abissale
 classes:
-  - name: "Chierico"
-    level: 1
-    archetypes:
-      - "Fiendish Vessel di Charon"
-      - "Hidden Priest"
-    favored_class_bonus_level_1: "1 grado abilità"
-    vmc: null
-
+- name: Chierico
+  level: 3
+  archetypes:
+  - Fiendish Vessel di Charon
+  - Hidden Priest
+  favored_class_bonus_level_1: 1 grado abilità
+  favored_class_bonus_level_2: 1 grado abilità
+  favored_class_bonus_level_3: 1 grado abilità
+  favored_class_bonus_rule: Sempre 1 grado abilità, per decisione di il giocatore del 2026-12-21
+  vmc: null
 patron:
-  name: "Charon"
-  relationship: "Patrono con cui Colissius tratta; non una divinità da pregare o venerare cultualmente."
+  name: Charon
+  relationship: Patrono con cui Colissius tratta; non una divinità da pregare o venerare cultualmente.
   domains:
-    - domain: "Evil"
-      subdomain: "Daemon"
-      hidden_priest_replacements:
-        level_1: "Touch of Evil sostituito da False Arcanist"
-        level_8: "Whispering Evil sostituito da Unseen Devotion"
-    - domain: "Knowledge"
-      subdomain: "Memory"
-      retained_powers:
-        - "Recall"
-        - "Remote Viewing dal 6° livello"
-
+  - domain: Evil
+    subdomain: Daemon
+    hidden_priest_replacements:
+      level_1: Touch of Evil sostituito da False Arcanist
+      level_8: Whispering Evil sostituito da Unseen Devotion
+  - domain: Knowledge
+    subdomain: Memory
+    retained_powers:
+    - Recall
+    - Remote Viewing dal 6° livello
 abilities:
-  for: {score: 10, modifier: 0, point_buy_cost: 0}
-  des: {score: 12, modifier: 1, point_buy_cost: 2}
-  cos: {score: 14, modifier: 2, point_buy_cost: 5}
-  int: {score: 13, modifier: 1, point_buy_cost: 3}
-  sag: {score: 18, modifier: 4, point_buy_cost: 10, racial_bonus: "+2 umano incluso"}
-  car: {score: 14, modifier: 2, point_buy_cost: 5}
+  for:
+    score: 10
+    modifier: 0
+    point_buy_cost: 0
+  des:
+    score: 12
+    modifier: 1
+    point_buy_cost: 2
+  cos:
+    score: 14
+    modifier: 2
+    point_buy_cost: 5
+  int:
+    score: 13
+    modifier: 1
+    point_buy_cost: 3
+  sag:
+    score: 18
+    modifier: 4
+    point_buy_cost: 10
+    racial_bonus: +2 umano incluso
+  car:
+    score: 14
+    modifier: 2
+    point_buy_cost: 5
 point_buy_total: 25
-
 hp:
-  current: 11
-  max: 11
+  current: 29
+  max: 29
   temp: 0
   nonlethal: 0
-  formula: "8 dado vita + 2 Cos + 1 Finding Haleen"
+  formula: 11 livello 1 + 6 dado vita livello 2 + 2 Cos + 1 Finding Haleen + 6 dado vita livello 3 + 2 Cos + 1 Finding Haleen = 29; bonus classe favorita sempre in grado abilità
 ac:
   total: 14
   touch: 11
   flat_footed: 13
-  formula: "10 + 1 Des + 2 armatura di pelle + 1 scudo leggero di legno"
+  formula: 10 + 1 Des + 2 armatura di pelle + 1 scudo leggero di legno
 saves:
-  fort: 4
-  ref: 1
-  will: 6
+  fort: 5
+  ref: 2
+  will: 7
   formulas:
-    fort: "+2 base +2 Cos"
-    ref: "+0 base +1 Des"
-    will: "+2 base +4 Sag"
-bab: 0
-cmb: 0
-cmd: 11
+    fort: +3 base +2 Cos
+    ref: +1 base +1 Des
+    will: +3 base +4 Sag
+bab: 2
+cmb: 2
+cmd: 13
 initiative: 1
 speed:
   base_ft: 30
   current_ft: 20
-  reason: "carico medio sia in viaggio sia senza zaino"
+  reason: carico medio sia in viaggio sia senza zaino
 armor_check_penalty: -1
-
 attacks:
-  - name: "Mazza leggera"
-    attack_bonus: 0
-    damage: "1d6 contundenti"
-    critical: "x2"
-    notes: "Una mano; con lo scudo entrambe le mani sono occupate."
-  - name: "Bordone"
-    attack_bonus: 0
-    damage: "1d6 contundenti per estremità"
-    critical: "x2"
-    notes: "Arma doppia a due mani; arma preferita di Charon e plausibile bastone da viaggio."
-  - name: "Fionda"
-    attack_bonus: 1
-    damage: "1d4 contundenti"
-    critical: "x2"
-    range_ft: 50
-    ammunition: 10
-
+- name: Mazza leggera
+  attack_bonus: 2
+  damage: 1d6 contundenti
+  critical: x2
+  notes: Una mano; con lo scudo entrambe le mani sono occupate.
+- name: Bordone
+  attack_bonus: null
+  damage: 1d6 contundenti per estremità
+  critical: x2
+  status: perso in Sessione 1
+  notes: Non posseduto al checkpoint di fine Sessione 2.
+- name: Fionda
+  attack_bonus: null
+  damage: 1d4 contundenti
+  critical: x2
+  range_ft: 50
+  status: persa in Sessione 1
+  notes: Non posseduta al checkpoint di fine Sessione 2.
 feats:
-  - name: "Planar Heritage (tiefling)"
-    slot: "talento bonus umano"
-    effect: "Conta come umano e tiefling per effetti legati alla razza; non concede tratti razziali tiefling."
-  - name: "Mask of Virtue"
-    slot: "talento generale di 1° livello"
-    category: "Damnation"
-    effect: "Con un talento Damnation, incantesimi e capacità che rivelano l'allineamento danno un risultato inconcludente."
-    patron_requirement: "Patrocinio di un esterno malvagio favorevole; Charon soddisfa il requisito narrativo."
-
+- name: Planar Heritage (tiefling)
+  slot: talento bonus umano
+  effect: Conta come umano e tiefling per effetti legati alla razza; non concede tratti razziali tiefling.
+- name: Mask of Virtue
+  slot: talento generale di 1° livello
+  category: Damnation
+  effect: Con due talenti Damnation (Mask of Virtue e Maleficium), Colissius può mostrare falso allineamento neutrale puro alle rilevazioni di allineamento.
+  patron_requirement: Patrocinio di un esterno malvagio favorevole; Charon soddisfa il requisito narrativo.
+- name: Maleficium
+  slot: talento generale di 3° livello
+  category: Damnation
+  effect: 'Secondo talento Damnation: Colissius può mostrare falso allineamento neutrale puro alle rilevazioni di allineamento. Dettagli meccanici ulteriori da verificare sul testo prima di applicarli oltre quanto registrato in campagna.'
+  patron_requirement: Patrocinio di un esterno malvagio favorevole; Charon soddisfa il requisito narrativo.
 traits:
-  - name: "Finding Haleen"
-    category: "Campaign"
-    effect: "Ogni livello nella classe iniziale concede +1 PF e +1 grado abilità oltre al normale bonus di classe favorita."
-  - name: "Cunning Liar"
-    category: "Region"
-    effect: "Raggirare usa Saggezza invece di Carisma."
-  - name: "Fast-Talker"
-    category: "Social"
-    effect: "+1 a Raggirare; Raggirare è abilità di classe."
+- name: Finding Haleen
+  category: Campaign
+  effect: Ogni livello nella classe iniziale concede +1 PF e +1 grado abilità oltre al normale bonus di classe favorita.
+- name: Cunning Liar
+  category: Region
+  effect: Raggirare usa Saggezza invece di Carisma.
+- name: Fast-Talker
+  category: Social
+  effect: +1 a Raggirare; Raggirare è abilità di classe.
 drawback:
-  name: "Paranoid"
-  effect: "Chi tenta Aiutare un altro per assistere Colissius deve superare CD 15 invece di CD 10."
-
+  name: Paranoid
+  effect: Chi tenta Aiutare un altro per assistere Colissius deve superare CD 15 invece di CD 10.
 skills:
   ranks_total_level_1: 6
-  formula: "2 chierico +1 Int +1 umano Skilled +1 Finding Haleen +1 classe favorita"
+  ranks_total_level_2: 6
+  ranks_total_level_3: 6
+  formula: 2 chierico +1 Int +1 umano Skilled +1 Finding Haleen +1 classe favorita (sempre grado abilità) = 6 gradi per livello
   trained:
-    - {name: "Raggirare", ranks: 1, bonus: 9, situational_bonus: "+10 per messaggi religiosi segreti"}
-    - {name: "Diplomazia", ranks: 1, bonus: 6}
-    - {name: "Intuizione", ranks: 1, bonus: 8}
-    - {name: "Percezione", ranks: 1, bonus: 5, class_skill: false}
-    - {name: "Sapienza Magica", ranks: 1, bonus: 5}
-    - {name: "Conoscenze (religioni)", ranks: 1, bonus: 5}
+  - name: Raggirare
+    ranks: 3
+    bonus: 11
+    situational_bonus: +12 per messaggi religiosi segreti
+  - name: Diplomazia
+    ranks: 3
+    bonus: 8
+  - name: Intuizione
+    ranks: 3
+    bonus: 10
+  - name: Percezione
+    ranks: 3
+    bonus: 7
+    class_skill: false
+  - name: Sapienza Magica
+    ranks: 3
+    bonus: 7
+  - name: Conoscenze (religioni)
+    ranks: 3
+    bonus: 7
   notable_untrained:
-    - {name: "Conoscenze (arcane)", ranks: 0, bonus: 1}
-
+  - name: Conoscenze (arcane)
+    ranks: 0
+    bonus: 1
+  - name: Conoscenze (locali)
+    ranks: 0
+    bonus: 1
+    note: Non scelta al 2° livello per decisione di il giocatore.
 class_features:
-  - name: "Channel Evil"
-    uses_per_day: 5
-    uses_remaining: 1
-    save_dc: 12
-    effect: "Esplosione di 9 m: cura creature malvagie e danneggia/rende inferme creature buone che falliscono Volontà; neutrali non influenzati. Al 1° livello 1d4."
-    focus: "Simbolo empio presentato oppure famiglio come focus quando disponibile."
-  - name: "False Arcanist"
-    effect: "Maschera incantesimi divini da chierico come magia arcana secondo le regole dell'archetipo; focus divino camuffabile."
-  - name: "Recall"
-    uses_per_day: 7
-    uses_remaining: 7
-    effect: "Tocco: una creatura ritenta una prova di Conoscenze fatta nell'ultimo minuto con bonus di intuizione +4."
-  - name: "Spontaneous casting"
-    effect: "Converte incantesimi preparati in infliggi ferite, non in cure."
-  - name: "Summon restriction"
-    effect: "Evoca mostri limitato a creature immode oppure outsider malvagi con allineamento del patrono, quindi NE."
-  - name: "Familiar"
-    effect: "Al 3° livello il cacodaemon della meditazione diventa famiglio; non ancora ottenuto al 1°."
-
+- name: Channel Evil
+  uses_per_day: 5
+  uses_remaining: 5
+  save_dc: 13
+  effect: 'Esplosione di 9 m: cura creature malvagie e danneggia/rende inferme creature buone che falliscono Volontà; neutrali non influenzati. Al 3° livello 2d4 (1d4 ai livelli 1-2, +1d4 ogni due livelli oltre il 1°).'
+  focus: Simbolo empio presentato oppure cacodaemon famiglio come focus entro 9 m e in linea di vista.
+- name: False Arcanist
+  effect: Maschera incantesimi divini da chierico come magia arcana secondo le regole dell'archetipo; focus divino camuffabile.
+- name: Recall
+  uses_per_day: 7
+  uses_remaining: 7
+  effect: 'Tocco: una creatura ritenta una prova di Conoscenze fatta nell''ultimo minuto con bonus di intuizione +4.'
+- name: Spontaneous casting
+  effect: Converte incantesimi preparati in infliggi ferite, non in cure.
+- name: Summon restriction
+  effect: Evoca mostri limitato a creature immode oppure outsider malvagi con allineamento del patrono, quindi NE.
+- name: Familiar
+  effect: 'Dal 3° livello il cacodaemon originario è il famiglio di Colissius e resta tale; archetipo del famiglio Prankster (Burlone), approvato da il giocatore il 2026-12-21. Scheda separata: characters/comp-cacodaemon.yaml. Perde Alertness, elusione migliorata, condivisione incantesimi e consegna incantesimi a contatto; quindi non può consegnare infliggi ferite o cura ferite leggere, e non può lanciare/consegnare comando omicida. Ottiene Trucco sporco migliorato, suono fantasma/mano magica/prestidigitazione a volontà, Raggirare/Camuffare/Intrattenere (commedia)/Rapidità di Mano come abilità di classe e bonus di competenza +1 al 3° a Raggirare, Camuffare e Intrattenere (commedia). Servo concesso da Charon, ossequioso e sottomesso verso Colissius; burlone verso gli altri, non libero di tradire o sabotare il padrone, ma bussola morale perversa al servizio del patrono.'
 spellcasting:
-  caster_level: 1
-  concentration: 5
+  caster_level: 3
+  concentration: 7
   save_dc:
     orisons: 14
     level_1: 15
+    level_2: 16
   preparation:
-    duration: "1 ora di meditazione"
-    method: "Colissius riferisce azioni e intenzioni a un cacodaemon. La conversazione può variare narrativamente, la meditazione dura sempre 1 ora. Al 3° livello quel cacodaemon diventa famiglio; successivamente Colissius tratta con altri intermediari."
+    duration: 1 ora di meditazione
+    method: Colissius riferisce azioni e intenzioni a un intermediario di Charon. La conversazione può variare narrativamente, la meditazione dura sempre 1 ora. Al 3° livello il cacodaemon originario diventa famiglio e resta tale; da allora, a ogni livello di Colissius cambia l'intermediario a cui si rivolge durante la preparazione, con rango e potere crescenti. Il famiglio non evolve né viene sostituito per questa regola. L'intermediario è solo un elemento di ruolo e non ha alcun impatto meccanico oltre la normale preparazione.
+    status: Preparazione completa approvata nel Laboratorio per la Sessione 3 / prossima meditazione; non risulta già lanciata o consumata in gioco al checkpoint. Tutti gli slot inutilizzati.
+    components: 'Nessun reagente da comprare per gli incantesimi preparati: cura ferite leggere, comando omicida e lapsus di memoria non hanno componenti materiali; per evoca mostri II Colissius usa il rosario come focus divino; borsa delle componenti del kit da chierico per componenti economiche.'
   prepared:
     orisons:
-      - {name: "Creare acqua", used: false}
-      - {name: "Riparare", used: false}
-      - {name: "Individuazione del magico", used: false}
+    - name: Creare acqua
+      used: false
+    - name: Guida
+      used: false
+    - name: Individuazione del magico
+      used: false
+    - name: Individuazione del veleno
+      used: false
     level_1:
-      - {name: "Rimuovi malessere", slot: "normale", used: true}
-      - {name: "Cura ferite leggere", slot: "bonus Saggezza", used: false}
-      - {name: "Causa paura", slot: "dominio Daemon", used: false, save_dc: 15}
+    - name: Cura ferite leggere
+      slot: normale
+      used: false
+    - name: Comando omicida
+      slot: normale
+      used: false
+    - name: Comando omicida
+      slot: bonus Saggezza
+      used: false
+    - name: Causa paura
+      slot: dominio Daemon
+      used: false
+      save_dc: 15
+    level_2:
+    - name: Evoca mostri II
+      slot: normale
+      used: false
+    - name: Evoca mostri II
+      slot: bonus Saggezza
+      used: false
+    - name: Lapsus di memoria
+      slot: dominio Memory
+      used: false
+      save_dc: 16
+  slots:
+    orisons: 4
+    level_1_normal: 3
+    level_1_domain: 1
+    level_2_normal: 2
+    level_2_domain: 1
   slots_used: {}
-
 public_cover:
-  identity: "Adepto itinerante indipendente formato da Haleen nella compagnia mercenaria."
-  claims: "Cura, raccoglie memorie e officia riti per chi non ha un tempio vicino; non rivendica grado o appartenenza a una chiesa."
+  identity: Adepto itinerante indipendente formato da Haleen nella compagnia mercenaria.
+  claims: Cura, raccoglie memorie e officia riti per chi non ha un tempio vicino; non rivendica grado o appartenenza a una chiesa.
   precautions:
-    - "In pubblico preferire incantesimi plausibili per un adepto."
-    - "Usare con discrezione poteri di dominio e Channel Evil."
-    - "Dal 3° livello cacodaemon invisibile o in forma animale, mai nella vera forma davanti a testimoni."
-    - "False Arcanist è una seconda identità arcana d'emergenza, non la copertura quotidiana."
-
+  - In pubblico preferire incantesimi plausibili per un adepto.
+  - Usare con discrezione poteri di dominio e Channel Evil.
+  - Dal 3° livello cacodaemon invisibile o in forma animale, mai nella vera forma davanti a testimoni.
+  - False Arcanist è una seconda identità arcana d'emergenza, non la copertura quotidiana.
 divine_focus:
-  form: "Rosario di legno portato sopra gli abiti, con ciondolo a disco simile a una moneta."
-  public_faces: "Motivi innocui sulle due facce."
-  hidden_symbol: "Simbolo di Charon inciso molto piccolo sullo spessore/bordo tra gli attacchi del rosario."
-  use: "Da toccare/manipolare come focus divino; per Channel Evil va afferrato e presentato, senza che ciò renda automaticamente riconoscibile il simbolo."
-
+  form: Rosario di legno portato sopra gli abiti, con ciondolo a disco simile a una moneta.
+  public_faces: Motivi innocui sulle due facce.
+  hidden_symbol: Simbolo di Charon inciso molto piccolo sullo spessore/bordo tra gli attacchi del rosario.
+  use: Da toccare/manipolare come focus divino; per Channel Evil va afferrato e presentato, senza che ciò renda automaticamente riconoscibile il simbolo.
 inventory:
-  - {item_id: "obj-armatura-pelle", name: "Armatura di pelle", qty: 1, value_gp: 10, weight_lb: 15, space_record_id: 4}
-  - {item_id: "obj-kit-chierico", name: "Kit da chierico", qty: 1, value_gp: 16, weight_lb: 32, space_record_id: 6, notes: "Include borsa delle componenti e simbolo sacro di legno a rosario."}
-  - {item_id: "obj-mazza-leggera", name: "Mazza leggera", qty: 1, value_gp: 5, weight_lb: 4, space_record_id: 3}
-  - {item_id: "obj-scudo-leggero-legno", name: "Scudo leggero di legno", qty: 1, value_gp: 3, weight_lb: 5, space_record_id: 1}
-  - {item_id: "obj-divise-assalitori", name: "Divise degli assalitori pulite", qty: 2, notes: "Una quasi pulita, una macchiata."}
-  - {item_id: "obj-coltelli", name: "Coltelli da cintura", qty: 2}
-  - {item_id: "obj-oggetti-rocco-ivo", name: "Dadi, lettera a Lidia, moneta bucata, simbolo di Sarenrae, fazzoletto ricamato, corda", qty: 1}
-  - {item_id: "obj-viveri", name: "Razioni, borracce, farina e pane del mugnaio", qty: 1}
-gold: 13.42
+- item_id: obj-armatura-pelle
+  name: Armatura di pelle
+  qty: 1
+  value_gp: 10
+  weight_lb: 15
+- item_id: obj-kit-chierico
+  name: Kit da chierico
+  qty: 1
+  value_gp: 16
+  weight_lb: 32
+  notes: Include borsa delle componenti e simbolo sacro di legno a rosario.
+- item_id: obj-mazza-leggera
+  name: Mazza leggera
+  qty: 1
+  value_gp: 5
+  weight_lb: 4
+- item_id: obj-scudo-leggero-legno
+  name: Scudo leggero di legno
+  qty: 1
+  value_gp: 3
+  weight_lb: 5
+- item_id: obj-coltelli
+  name: Coltelli da cintura
+  qty: 2
+- item_id: obj-oggetti-rocco-ivo
+  name: Dadi, lettera a Lidia, moneta bucata, simbolo di Sarenrae, fazzoletto ricamato, corda
+  qty: 1
+- item_id: obj-viveri
+  name: Razioni, borracce, farina e pane del mugnaio
+  qty: 1
+- item_id: obj-razioni-viaggio
+  name: Razioni da viaggio
+  qty: 3
+  value_gp: 1.5
+  weight_lb: 3
+  notes: Comprate 5 a Pietrasecca il 14 Lamashan; 2 consumate il 17-18 Lamashan viaggiando da Tre Fonti verso Casalvecchio.
+- item_id: obj-abito-viandante
+  name: Abito da viandante
+  qty: 1
+  value_gp: 1
+  weight_lb: 5
+  notes: Comprato a Pietrasecca all'alba del 14 Lamashan; indossato la sera del 14 Lamashan fuori dalla strada principale.
+- item_id: obj-asina-silvano
+  name: Asina con basto e cavezza
+  qty: 1
+  notes: Ricevuta da Silvano a Roccasanta il 22 Lamashan in cambio del mulo segnato; scambio registrato dai contatori e asina segnata con pece.
+- item_id: obj-ricevuta-pep
+  name: Ricevuta del censimento di Pep
+  qty: 1
+  notes: 'Firmata da Renzo a Casalvecchio il 18 Lamashan: Pep figlio di Ivo, fattoria al confine con Montevecchio, un mulo censito e segnato.'
+- item_id: obj-bottino-contatori
+  name: Bottino dei due contatori
+  qty: 1
+  notes: Stili, vasetto di pece con pennello, coltelli, coperte, borracce, viveri, abiti e piccolo amuleto. Tavolette cerate alterate cedute ai briganti.
+- item_id: obj-ricevuta-collaborazione-pep
+  name: Ricevuta di collaborazione di Pep
+  qty: 1
+  notes: Scritta dal negoziante di articoli magici di Castelbruno il 23 Lamashan per il giro di identificazione e rivendita.
+- item_id: obj-panni-portaoggetti
+  name: Panni portaoggetti
+  qty: 2
+  notes: Comprati a Castelbruno per 4 ma totali.
+- item_id: obj-carretto-leggero
+  name: Carretto leggero
+  qty: 1
+  value_gp: 15
+  notes: Comprato per 15 mo e attaccato all'asina.
+- item_id: obj-pozion-cura-ferite-leggere
+  name: Pozioni di cura ferite leggere
+  qty: 0
+  value_gp: 0
+  notes: Ultime 4 comprate da Corrado a 50 mo ciascuna e vendute ai briganti a 60 mo ciascuna; nessuna pozione vera rimasta.
+- item_id: obj-specchio-argento
+  name: Specchio attento (attentive mirror)
+  qty: 0
+  value_gp: 0
+  notes: Comprato dai briganti per 20 mo; identificato Sapienza Magica 24 contro CD 20, LI 5, valore 1800 mo, proprietario sintonizzato ignoto. Restituito chiuso al capo briganti per farlo sparire lontano e farlo aprire per depistare; non più posseduto da Colissius.
+- item_id: obj-talismano-minore-liberta
+  name: Talismano minore della libertà
+  qty: 1
+  value_gp: 75
+  notes: Comprato da Corrado per 75 mo; monouso, si attiva se afferrato/immobilizzato. Non censito dai contatori, solo inventario Corrado.
+- item_id: obj-ampolle-vuote
+  name: Ampolle vuote
+  qty: 1
+  notes: Comprate da Corrado a 1 mo ciascuna; una usata per campione sedimento pozzo Pietrafonda.
+- item_id: obj-ciondolo-piuma-pietrafonda
+  name: Talismano minore dei venti benefici (ciondolo di ferro a forma di piuma)
+  qty: 1
+  notes: 'Comprato per 1 mo dalla rigattiera di Pietrafonda con ricevuta; identificato con Sapienza Magica 17: valore 50 mo, LI 1, aura debole di trasmutazione; monouso, se chi lo indossa cade almeno 1,5 m si attiva automaticamente con caduta morbida e si consuma. Segno di pegno graffiato sul retro, quasi cancellato.'
+- item_id: obj-atto-prestito-pozzo-pietrafonda
+  name: Copia dell'atto di prestito per la bonifica del pozzo di Pietrafonda
+  qty: 1
+  notes: Pep creditore per budget di 300 mo custodito dalla gendarmeria; spese documentate 112 mo, restano 188 mo; chiusura formale dei conti, restituzione del resto e debito finale definitivo del paese non ancora narrati. Debito del paese solo per somma spesa; rata annuale fino a 33 mo inclusi 3 mo di interesse; credito riscuotibile da erede/successore o cessionario con firma di Pep; Pep riconosciuto adepto di Sarenrae del paese finché il debito resta aperto. Credito verso Pietrafonda separato da eventuale risarcimento dell’ufficio.
+- item_id: obj-ricevuta-prestito-gino
+  name: Ricevuta del prestito a Gino
+  qty: 1
+  notes: Prestito di 12 mo per semenza; capitale da restituire dopo il raccolto; interesse simbolico di 1 mo pagabile con cinque giornate di lavoro di Gino o del figlio diciassettenne, a 2 ma a giornata, tra tempio e casa di Mirella; copia in gendarmeria, Vittore testimone.
+- item_id: obj-lista-nomi-pietrafonda
+  name: Lista dei nomi della cappella di Pietrafonda
+  qty: 2
+  notes: Originale dettato dalla vecchia inferma (nomi veri, soprannomi, parentela, morti senza casa/parenti) più terza copia serale in grafia meccanica attentissima, da spedire tra qualche mese a destinatario non dichiarato; una copia intermedia custodita da Vittore nella cassetta della gendarmeria, separata dalle tavolette dei contatori per volontà della vecchia.
+- item_id: obj-ricevuta-prova-reagenti
+  name: Copia ricevuta prova reagenti Pietrafonda
+  qty: 1
+  notes: Vittore ha scritto e firmato ricevuta per 8 ma pagati da Pep per la prima prova reagenti, senza debito per il paese; Pep ne conserva copia.
+- item_id: obj-ricevuta-mese-prova-reagenti
+  name: Copia firmata mese di prova reagenti
+  qty: 1
+  notes: Vittore ha registrato pagamento anticipato di 4 mo 8 ma per quattro lotti settimanali di reagenti per Corrado e mese di prova, consegnando copia firmata a Pep.
+- item_id: obj-lotto-reagenti-prepagato-residuo
+  name: Lotto settimanale di reagenti prepagato residuo
+  qty: 1
+  notes: Dei quattro lotti settimanali prepagati, tre risultano contabilizzati/venduti nei conteggi di fine Sessione 2; ne resta uno prepagato non ancora contabilizzato. Non è denaro personale disponibile.
+- item_id: obj-documenti-barili-risarcimento
+  name: Copie documenti barili e richiesta risarcimento
+  qty: 1
+  notes: Copie di testimonianze/mandato/spese e ricevuta di segnalazione presentata a Castelbruno; originali e copie separate secondo piano concordato con Vittore. Nessuna decisione dell’ufficio narrata.
+gold: 230.28
 starting_wealth:
-  roll: "4d6 = 3, 1, 3, 2 = 9; x10 mo"
+  roll: 4d6 = 3, 1, 3, 2 = 9; x10 mo
   total_gp: 90
   spent_gp: 34.1
   remaining_gp: 55.9
-  clothing: "Abito iniziale non conteggiato in costo o peso per decisione di il giocatore."
+  clothing: Abito iniziale non conteggiato in costo o peso per decisione di il giocatore.
 load:
   strength: 10
   light_max_lb: 33
-  medium_range_lb: "34-66"
-  heavy_range_lb: "67-100"
+  medium_range_lb: 34-66
+  heavy_range_lb: 67-100
   travel_lb: 65
   without_backpack_lb: 35.5
-  category: "medio in entrambi i casi"
+  category: medio in entrambi i casi
   coin_weight_counted: false
 xp: 0
-advancement: "pietre miliari narrative"
+advancement: pietre miliari narrative
 hero_points:
-  current: 1
+  current: 3
   max: 3
-  source: "Advanced Player's Guide p. 322: 1 punto iniziale, +1 a ogni livello, massimo 3"
+  source: 'Advanced Player''s Guide p. 322: 1 punto iniziale, +1 a ogni livello, massimo 3; nessuna spesa registrata dopo il 2/3 del 2° livello, quindi 3/3 al 3° livello'
 conditions: []
-location_id: "loc-strada-da-montevecchio"
+location_id: loc-pietrafonda
 faction_id: null
-
 background_summary:
-  title: "Il prezzo del vino"
-  canonical_text_location: "Spazio pf1e, personaggio id 1, note"
+  title: Il prezzo del vino
+  canonical_text_location: Spazio pf1e, personaggio id 1, note
   facts:
-    - "Orfano di un membro di una gilda di mercenari; la gilda cresceva i figli dei compagni caduti."
-    - "Il feudatario assoldò la gilda, poi la fece avvelenare per non pagarla e incolpò dei ribelli."
-    - "Colissius bambino sopravvisse fingendosi morto tra i cadaveri."
-    - "Haleen, servitrice di Charon nella gilda, gli insegnò la via del Fiendish Vessel e a trattare con Charon come patrono."
-    - "Cinque superstiti dell'organizzazione originale si ritrovarono."
-    - "In un attacco successivo Haleen lo fece fuggire perché non era ancora pronto; la sua sorte è ignota a Colissius."
-    - "Temi: debito, nomi dei morti, memoria, menzogna come sopravvivenza, ricerca di Haleen e prove del massacro."
-
+  - Orfano di un membro di una gilda di mercenari; la gilda cresceva i figli dei compagni caduti.
+  - Il feudatario assoldò la gilda, poi la fece avvelenare per non pagarla e incolpò dei ribelli.
+  - Colissius bambino sopravvisse fingendosi morto tra i cadaveri.
+  - Haleen, servitrice di Charon nella gilda, gli insegnò la via del Fiendish Vessel e a trattare con Charon come patrono.
+  - Cinque superstiti dell'organizzazione originale si ritrovarono.
+  - In un attacco successivo Haleen lo fece fuggire perché non era ancora pronto; la sua sorte è ignota a Colissius.
+  - 'Temi: debito, nomi dei morti, memoria, menzogna come sopravvivenza, ricerca di Haleen e prove del massacro.'
 known_facts:
-  - "Haleen gli disse di correre perché non era pronto."
-  - "Non sa se Haleen sia morta, prigioniera o nascosta."
-  - "Cerca Haleen, gli altri superstiti e le prove del massacro."
-  - "Marek, capo degli assalitori, lo ha lasciato andare a Montevecchio come Tusk con 30 mo e senza zaino, senza credergli del tutto; gli ha detto che il datore di lavoro verrà a cercarlo."
-  - "Ivo, soldato ferito durante la paranoia seminata da Colissius e curato due volte da lui, è morto all'ovile dopo quattro Channel Evil e un colpo di grazia."
-  - "A Montevecchio l'oste Brenno lo riconosce come Tusk, adepto di passaggio; Talana serve ai tavoli la sera."
-  - "Valen, figlia del mugnaio, era febbricitante; rimuovi malessere le ha permesso di mangiare, senza guarire la malattia. Colissius ha dato al mugnaio le 30 mo di Marek."
-  - "Rocco, fuggiasco con lo zaino, ha rivelato Anselmo Vieri e poi è stato ucciso legato con la mazza; zaino, scudo e mazza recuperati, bordone e fionda persi."
-  - "Denaro depredato: 11 mo, 23 ma, 12 mr. Divise di Rocco e Ivo tenute e pulite; corpi nudi lasciati quasi abbracciati sotto un muro pericolante."
-  - "Fine sessione 001: PF 11/11, punto eroe 1/3, Channel Evil 1/5 rimasto, rimuovi malessere usato, cura ferite leggere e causa paura preparate."
-
-notion_id: "registrato nello stato locale"
-notion_url: "pagina Notion privata collegata nello stato locale"
-space_record_id: 1
-notes: "Fine sessione 001: Colissius lascia Montevecchio a piedi conducendo il cavallo. Zaino recuperato con scudo e mazza; bordone e fionda persi; divise depredate; denaro 13,42 mo equivalenti."
+- Haleen gli disse di correre perché non era pronto.
+- Non sa se Haleen sia morta, prigioniera o nascosta.
+- Cerca Haleen, gli altri superstiti e le prove del massacro.
+- Marek, capo degli assalitori, lo ha lasciato andare a Montevecchio come Tusk con 30 mo e senza zaino, senza credergli del tutto; gli ha detto che il datore di lavoro verrà a cercarlo.
+- Ivo, soldato ferito durante la paranoia seminata da Colissius e curato due volte da lui, è morto all'ovile dopo quattro Channel Evil e un colpo di grazia.
+- A Montevecchio l'oste Brenno lo riconosce come Tusk, adepto di passaggio; Talana serve ai tavoli la sera.
+- Valen, figlia del mugnaio, era febbricitante; rimuovi malessere le ha permesso di mangiare, senza guarire la malattia. Colissius ha dato al mugnaio le 30 mo di Marek.
+- Rocco, fuggiasco con lo zaino, ha rivelato Anselmo Vieri e poi è stato ucciso legato con la mazza; zaino, scudo e mazza recuperati, bordone e fionda persi.
+- 'Denaro depredato: 11 mo, 23 ma, 12 mr. Divise di Rocco e Ivo tenute e pulite; corpi nudi lasciati quasi abbracciati sotto un muro pericolante.'
+- 'Alba del 14 Lamashan a Pietrasecca: pagati stabulazione del cavallo per un giorno (5 ma), pasto comune (3 ma) e abito da viandante (1 mo); restano 10 mo, 15 ma, 12 mr.'
+- A Pietrasecca si è presentato come Ivo al garzone di stalla. Ha pagato 5 ma per una stanza economica e dormito otto ore fino al pomeriggio del 14 Lamashan; restano 10 mo, 10 ma, 12 mr. Channel Evil ripristinato a 5/5; incantesimi non ancora ripreparati.
+- 'Fine Sessione 2: Colissius 3° livello, PF 29/29, punti eroe 3/3, Channel Evil 5/5 da 2d4 CD 13, Recall 7/7, denaro personale 230 mo, 2 ma, 8 mr.'
+- Pozzo di Pietrafonda rifatto, svuotato, raschiato e riaperto con acqua pulita; animali la bevono. Bonifica documentata 112/300 mo, 188 mo restanti in gendarmeria; chiusura conti e restituzione resto non ancora narrate.
+- Ugo ha diretto i lavori e formato Bruno e il figlio diciassettenne di Gino come apprendisti muratori. Contratto iniziale 15 giornate; lavoro narrato oltre senza estensione formale registrata.
+- 'Produzione settimanale di reagenti per Corrado avviata a spese di Pep: mese di prova prepagato 4 mo 8 ma registrato da Vittore; tre lotti contabilizzati, uno prepagato resta.'
+- Segnalazione barili presentata a Castelbruno con ricevuta; registro cisterna firmato Rinaldo e Bindo senza nota sui barili; nessuna decisione sul risarcimento narrata. Credito di Pep verso Pietrafonda separato da eventuale risarcimento dell’ufficio.
+- Haleen dispersa, nessun segno trovato; Marek riferisce ad Anselmo Vieri.
+- 'Strategia dichiarata da il giocatore il 2026-12-21: fino al 5° livello Colissius non potrà ancora usare le pietre dell’anima per sostenere la creazione di non morti tramite Soul-Powered Magic; nel frattempo sta accumulando punti sicuri/basi e cercando di trasformare Pietrafonda in una cittadella fortificata. È un piano del giocatore, distinto dai fatti già compiuti: non è un obbligo narrativo né una promessa del GM.'
+notes: 'Checkpoint fine Sessione 2 / 3° livello (2026-12-21): Pietrafonda, pozzo riaperto. Colissius 3° livello, PF 29/29, BAB +2, BMC +2, DMC 13, Tempra +5, Riflessi +2, Volontà +7, CA 14/contatto 11/impreparato 13, LI 3, concentrazione +7, CD orazioni 14 / 1° 15 / 2° 16, Channel Evil 5/5 da 2d4 CD 13, Recall 7/7, punti eroe 3/3, denaro 230 mo 2 ma 8 mr, nessuna condizione attiva; vecchio numero fortunato scaduto. Talento 3° Maleficium, secondo Damnation, falso allineamento neutrale puro. Bonus classe favorita sempre grado abilità. Preparazione approvata per Sessione 3/prossima meditazione, slot inutilizzati: orazioni creare acqua, guida, individuazione del magico, individuazione del veleno; 1° cura ferite leggere, comando omicida x2, dominio causa paura; 2° evoca mostri II x2, dominio lapsus di memoria. Famiglio cacodaemon Prankster PF 14/14, forme lucertola/scorpione piccolo, scheda comp-cacodaemon. Bonifica 112/300 mo, 188 restanti, chiusura non narrata. Reagenti Corrado: mese prova
+  prepagato, un lotto residuo. Discrepanze segnalate: duplicazione tardiva in trascrizione Sessione 2 con denaro 154 mo 5 ma 8 mr non applicata come evento; estensione Ugo oltre 15 giornate senza formalizzazione narrata. Strategia dichiarata da il giocatore il 2026-12-21: fino al 5° livello Colissius non potrà ancora usare le pietre dell’anima per sostenere la creazione di non morti tramite Soul-Powered Magic; nel frattempo sta accumulando punti sicuri/basi e cercando di trasformare Pietrafonda in una cittadella fortificata. È un piano del giocatore, distinto dai fatti già compiuti: non è un obbligo narrativo né una promessa del GM.'

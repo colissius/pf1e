@@ -1,0 +1,113 @@
+schema_version: 1
+id: comp-cacodaemon
+type: famiglio
+name: Cacodaemon di Colissius
+master_id: pg-001
+status: vivo
+alignment: neutrale malvagio
+creature_type: esterno (daemon, malvagio, extraplanare)
+size: Minuscola
+hp:
+  current: 14
+  max: 14
+  temp: 0
+  nonlethal: 0
+  formula: Metà dei PF massimi del padrone (29/2, arrotondato per difetto)
+ac:
+  total: 18
+  touch: 12
+  flat_footed: 18
+  formula: 10 +2 taglia +4 Des +2 armatura naturale
+saves:
+  fort: 4
+  ref: 5
+  will: 4
+bab: 2
+cmb: 1
+cmd: 11
+initiative: 4
+speed:
+  base_ft: 20
+  fly_ft: 50
+  fly_maneuverability: perfetta
+attacks:
+- name: Morso
+  attack_bonus: 5
+  damage: 1d4+1
+  critical: x2
+  notes: Più malattia cacodaemonia.
+abilities:
+  for:
+    score: 12
+    modifier: 1
+  des:
+    score: 18
+    modifier: 4
+  cos:
+    score: 13
+    modifier: 1
+  int:
+    score: 8
+    modifier: -1
+    note: 'RAI campagna: valore base 8 finché la tabella famigli non lo supera; Int 8 ai livelli padrone 3-6, 9 dal 7°.'
+  sag:
+    score: 12
+    modifier: 1
+  car:
+    score: 13
+    modifier: 1
+skills:
+- name: Raggirare
+  bonus: 8
+- name: Volare
+  bonus: 18
+- name: Percezione
+  bonus: 7
+- name: Furtività
+  bonus: 14
+- name: Conoscenze (piani)
+  bonus: 5
+- name: Diplomazia
+  bonus: 4
+- name: Intuizione
+  bonus: 4
+- name: Camuffare
+  bonus: 2
+- name: Intrattenere (commedia)
+  bonus: 2
+- name: Rapidità di Mano
+  bonus: 0
+archetype:
+  name: Prankster (Burlone)
+  approved: '2026-12-21'
+  loses:
+  - Alertness
+  - elusione migliorata
+  - condivisione incantesimi
+  - consegna incantesimi a contatto
+  - resistenza agli incantesimi (sostituita all’11° da Trucco sporco superiore)
+  gains:
+  - Trucco sporco migliorato
+  - suono fantasma, mano magica e prestidigitazione a volontà
+  - Raggirare, Camuffare, Intrattenere (commedia) e Rapidità di Mano come abilità di classe
+  - bonus di competenza +1 al 3° a Raggirare, Camuffare e Intrattenere (commedia)
+  - legame empatico modificato da Autonomous Link
+  notes: Non può consegnare incantesimi a contatto; non può lanciare o consegnare comando omicida. Trucco sporco BMC +3, DMC 13 contro trucco sporco.
+special_abilities:
+- Guarigione rapida 2
+- RD 5/buono o argento
+- Immune ad acido, effetti di morte, malattia e veleno
+- Resistenza freddo/elettricità/fuoco 10
+- Individuazione del bene e individuazione del magico costanti
+- Invisibilità su se stesso a volontà
+- Confusione minore 3/giorno CD 12
+- Comunione 1/settimana, sei domande
+- Telepatia 30 m
+- 'Cambiamento di forma: lucertola e scorpione piccolo'
+- Soul lock 1/giorno
+- Fiendish Augury 1/giorno come presagio a LI pari al livello del vessel, famiglio come bocca dell’incantesimo
+- Può fare da focus divino vivente per Channel Evil se entro 9 m e in linea di vista
+loyalty: Servo immondo concesso da Charon, ossequioso e sottomesso verso Colissius; burlone verso gli altri, non libero di tradire o sabotare il padrone. Resta bussola morale perversa al servizio del patrono. Se muore, il patrono lo sostituisce identico entro una settimana, senza rituale speciale.
+conditions: []
+location_id: loc-pietrafonda
+notes: 'Checkpoint fine Sessione 2: PF 14/14, CA 18, Int 8 RAI, forme lucertola/scorpione piccolo. In pubblico invisibile o in forma animale, mai vera forma davanti a testimoni. Mask of Virtue/Maleficium proteggono Colissius, non il cacodaemon.'
